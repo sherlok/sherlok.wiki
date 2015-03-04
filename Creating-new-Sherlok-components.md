@@ -109,3 +109,4 @@ Now you can use your pipeline to annotate numbers:
       ...
     }
 
+Note: on the first call, most time is spent downloading the Maven module; subsequent calls are much faster.
