@@ -4,7 +4,7 @@ This page explains how to extend Sherlok, that is: create new UIMA Java annotati
 
 ## Maven project
 
-We start with a sample Maven project at https://github.com/renaud/sherlok_sample-uima-project. It follows the [UIMAfit conventions for Type system detection](http://uima.apache.org/d/uimafit-current/tools.uimafit.book.html#ugr.tools.uimafit.typesystem). If you already have such a Maven project, you can skip to the "Configuring Sherlok" section.
+We start with a sample Maven project at https://github.com/sherlok/sherlok_sample-uima-project. It follows the [UIMAfit conventions for Type system detection](http://uima.apache.org/d/uimafit-current/tools.uimafit.book.html#ugr.tools.uimafit.typesystem). If you already have such a Maven project, you can skip to the "Configuring Sherlok" section.
 
 The sample Maven project has the following coordiates:
 
