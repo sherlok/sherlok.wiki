@@ -32,7 +32,7 @@ A pipeline describes the steps to perform a text mining analysis (e.g. split wor
 * `description` (optional)
 * `language` (optional, defaults to 'en'): which ISO language this pipeline works for
 * `domain`: useful to group pipelines together. Letters, numbers, slashes and underscore only
-* `script`: a [Ruta](Ruta scripting language) (in this case it just calls 4 (engines)[#Engines])
+* `script`: a [Ruta](Ruta scripting language) (in this case it just calls 4 [engines](#Engines))
 * `output.include_annotations`: which annotations to include in the output JSON
 
 
