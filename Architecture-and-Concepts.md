@@ -32,7 +32,7 @@ A pipeline describes the steps to perform a text mining analysis (e.g. split wor
 * `description` (optional)
 * `language` (optional, defaults to 'en'): which ISO language this pipeline works for
 * `domain`: useful to group pipelines together. Letters, numbers, slashes and underscore only
-* `script`: a [Ruta](Ruta scripting language) (in this case it just calls 4 [engines](#Engines))
+* `script`: a [Ruta](Ruta scripting language) (in this case it just calls 4 [engines](#engines))
 * `output.include_annotations`: which annotations to include in the output JSON
 
 
@@ -48,29 +48,27 @@ A Bundle helps group together a set of library dependencies.
         "dkpro" : "http://zoidberg.ukp.informatik.tu-darmstadt.de/artifactory/public-model-releases-local/"
       },
       "dependencies" : [ {
-        "type" : "mvn",
         "value" : "de.tudarmstadt.ukp.dkpro.core:de.tudarmstadt.ukp.dkpro.core.stanfordnlp-gpl:1.6.2"
       }, {
-        "type" : "mvn",
         "value" : "de.tudarmstadt.ukp.dkpro.core:de.tudarmstadt.ukp.dkpro.core.opennlp-asl:1.6.2"
       }, ... ]
     }
-    
-* Name: a unique name for this bundel. Letters, numbers and underscore only
-* Version: a unique id for this bundle. Letters, numbers and underscore only
-* Description (optional)
-* Dependencies: a list of all the dependencies of this bundle 
-* Repositories: additional maven repositories
 
-Dependencies can optionally have the following formats: 
+* `name`: a unique name for this bundle. Letters, numbers and underscore only
+* `version`: a unique id for this bundle. Letters, numbers and underscore only
+* `description` (optional)
+* `dependencies`: a list of all the dependencies of this bundle 
+* `repositories`: additional maven repositories
+
+Dependencies have the following formats: 
 
     { "mvn": "{group_id}:{artifact_id}:{version}"}
     { "git": "{git_url}:{revision_id}"}
     { "jar": "{jar_url_or_path}"}
 
-* `mvn` corresponds to a released maven artifact, this is the default value.
-* `git` can be any accessible git repository that contains a Maven project (TODO)
-* `jar` corresponds to a local or remote jar (TODO)
+* `mvn` (default) corresponds to a released maven artifact
+* `git` can be any accessible git repository that contains a Maven project ([TODO](https://github.com/sherlok/sherlok/issues/4))
+* `jar` corresponds to a local or remote jar ([TODO](https://github.com/sherlok/sherlok/issues/4))
 
 
 
@@ -81,18 +79,16 @@ An engine performs a single text analysis step in a pipeline. Engines can be reu
     {
         "name": "opennlp.segmenter.en",
         "version": "1.6.2",
-        "domain": "dkpro",
         "class": "de.tudarmstadt.ukp.dkpro.core.opennlp.OpenNlpSegmenter",
-        "bundle": "dkpro.opennlp.en:1.6.2",
         "params" {
             "language": "en"
         }
     }
 
-* Name: a unique name for this engine. Letters, numbers and underscore only
-* Version: a unique id for this engine. Letters, numbers and underscore only
-* Domain: useful to group engines together. Letters, numbers, slashes and underscore only
-* Description (optional)
-* Class: the Java UIMA class name of this engine
-* Bundle: which bundle this engine comes from (see Bundle chapter below)
-* Parameters: provides (or overwrites) the engine parameters. Some parameters are optionals, other are required (this is defined in the UIMA engine).
+* `name`: a unique name for this engine. Letters, numbers and underscore only
+* `version`: a unique id for this engine. Letters, numbers and underscore only
+* `description` (optional)
+* `class`: the Java UIMA class name of this engine
+* `parameters`: provides (or overwrites) the engine parameters. Some parameters are optionals, other are required (these are defined in the UIMA engine).
+
+
