@@ -51,7 +51,10 @@ A Bundle helps group together a set of library dependencies.
         "value" : "de.tudarmstadt.ukp.dkpro.core:de.tudarmstadt.ukp.dkpro.core.stanfordnlp-gpl:1.6.2"
       }, {
         "value" : "de.tudarmstadt.ukp.dkpro.core:de.tudarmstadt.ukp.dkpro.core.opennlp-asl:1.6.2"
-      }, ... ]
+      }],
+      "engines" : [
+         ... (see below)
+      ]
     }
 
 * `name`: a unique name for this bundle. Letters, numbers and underscore only
