@@ -31,7 +31,7 @@ A pipeline describes the steps to perform a text mining analysis (e.g. split wor
 * `version`: a unique id for this pipeline. Letters, numbers and underscore only
 * `description` (optional)
 * `language` (optional, defaults to 'en'): which ISO language this pipeline works for
-* `domain`: useful to group pipelines together. Letters, numbers, slashes and underscore only
+* `domain`: useful to group pipelines together. Letters, numbers, dots, slashes and underscore only
 * `script`: a [Ruta](Ruta scripting language) (in this case it just calls 4 [engines](#engines))
 * `output.include_annotations`: which annotations to include in the output JSON
 
@@ -44,6 +44,7 @@ A Bundle helps group together a set of library dependencies.
       "name" : "dkpro.opennlp.en",
       "version" : "1.6.2",
       "description" : "all opennlp engines and models for English",
+      "domain" : "dkpro/en",      
       "repositories" : {
         "dkpro" : "http://zoidberg.ukp.informatik.tu-darmstadt.de/artifactory/public-model-releases-local/"
       },
@@ -60,8 +61,9 @@ A Bundle helps group together a set of library dependencies.
 * `name`: a unique name for this bundle. Letters, numbers and underscore only
 * `version`: a unique id for this bundle. Letters, numbers and underscore only
 * `description` (optional)
-* `dependencies`: a list of all the dependencies of this bundle 
+* `domain`: useful to group pipelines together. Letters, numbers, dots, slashes and underscore only
 * `repositories`: additional maven repositories
+* `dependencies`: a list of all the dependencies of this bundle 
 
 Dependencies have the following formats: 
 
