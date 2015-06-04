@@ -23,3 +23,11 @@ At server startup, each Sherlok instance can be configured to start in one of 3 
 * slave (by setting the parameter `-master-url` to the url of a corresponding Sherlok master instance). A Sherlok slave server `GET`s all its configuration (pipelines, engines, bundles, resources) from the provided master instance. All `PUT` and `DELETE` requests are blocked, as in sealed mode. Slave mode is useful in a distributed environment, where stateless slave instances are configured from the master, and can be easily scaled up or down.
 
 ![](https://github.com/sherlok/sherlok/blob/master/docs/deployment.jpg)
+
+## Security & ACL
+
+The sealed mode is convenient to completely freeze the configuration of Sherlok, preventing users to update, add or remove pipelines. However, a system administrator might want more flexibility in the users' access rights. Instead of using a unique, binary settings for all users, one could wish to use a more fine grained [access control list](http://en.wikipedia.org/wiki/Access_control_list) (ACL).
+
+Because many good ACL systems exist, such as the standard unix users or LDAP-based ACL, and have different use cases, Sherlok gives the opportunity to the sysadmin to use their prefered system by creating a proxy, which can be directly integrated inside a firewall if necessary, to filter REST queries.
+
+This way, it is up to the proxy layer to use the underlying ACL system, whatever it is.
