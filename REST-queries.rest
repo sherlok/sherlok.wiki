@@ -7,7 +7,10 @@ Quick introduction to REST queries with cURL
 
 To communicate with such a protocol and a server like Sherlok, you can use the command line utility `cURL  <http://en.wikipedia.org/wiki/CURL>`_. A REST query is basically defined by a *verb-url* pair. The general structure of a command line instruction is::
 
-    $ curl --header "Content-Type: <mime-type>" --request <verb> --data '<data>' <url>
+    $ curl --header "Content-Type: <mime-type>" \
+           --request <verb> \
+           --data '<data>' \
+           <url>
 
 Or, in its short version::
 
