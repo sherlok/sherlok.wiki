@@ -1,6 +1,6 @@
 Here we summarise the different actions supported by Sherlok.
 
-Quick introduction to REST queries with cURL
+Quick Introduction to REST Queries With cURL
 --------------------------------------------
 
 `REST <http://en.wikipedia.org/wiki/Representational_state_transfer>`_ is a communication protocol, usually based on top of HTTP, that groups queries into *verbs* such as `GET`, `POST`, `PUT` or `DELETE`.
@@ -40,7 +40,7 @@ When using a `POST` REST query, Sherlok expect the data to be in `JSON <http://j
 
 The format of pipeline and bundle definition is described in the `Concepts <https://github.com/sherlok/sherlok/wiki/Architecture-and-Concepts#concepts>`_ section.
 
-List of REST available queries
+List of Available REST Queries
 ------------------------------
 
 +---------------------+-----------+------------------------------------------------------------+
