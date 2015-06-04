@@ -106,6 +106,15 @@ List of REST available queries
 |                     | DELETE    | ``/resources/<filename>``                                  |
 +                     +-----------+------------------------------------------------------------+
 |                     | Deletes the given resource.                                            |
++                     +-----------+------------------------------------------------------------+
+|                     | DELETE    | ``/clean/resources/<type>``                                |
++                     +-----------+------------------------------------------------------------+
+|                     | Deletes all resources downloaded by a `configuration variable`__       |
+|                     | of kind <type>.                                                        |
++                     +-----------+------------------------------------------------------------+
+|                     | DELETE    | ``/clean/resources``                                       |
++                     +-----------+------------------------------------------------------------+
+|                     | Deletes all resources downloaded by any configuration variable.        |
 +---------------------+-----------+------------------------------------------------------------+
 | Test                | GET       | ``/test/<pipeline>``                                       |
 +                     +-----------+------------------------------------------------------------+
@@ -122,3 +131,4 @@ List of REST available queries
 |                     | Especially useful if they were modified manually.                      |
 +---------------------+-----------+------------------------------------------------------------+
 
+__ https://github.com/sherlok/sherlok/wiki/Architecture-and-Concepts#external-resources--configuration-variables
