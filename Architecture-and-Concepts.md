@@ -216,6 +216,6 @@ If you want to add support for `<insert protocol name here>` protocol. The first
 Then, `org.sherlok.config.ConfigVariableFactory` needs to be updated as follow:
 
  1. the `factory()` method should return an instance of `ProtocolConfigVariable` when the `type` of the configuration variable is `<protocol>`;
- 2. if applicable, the `cleanerFactory()` method should return an object implementing `ConfigVariableCleaner` and its `clean()` method, which remove all the downloaded files via this `<protocol>`.
+ 2. if applicable, the `cleanerFactory()` method should return an object implementing `ConfigVariableCleaner` and its `clean()` method, which removes all the downloaded files via this `<protocol>`.
 
 The rest is automatically handled by the Sherlok.
