@@ -87,7 +87,7 @@ An engine performs a single text analysis step in a pipeline. Engines can be reu
 
 ### External Resources & Configuration Variables
 
-If an [Engine](.#Engines) or a [Pipeline script](.#Pipelines) requires some external resources, Sherlok can fetch them automatically, provided that the bundle or pipeline definition contains a *configuration variable*. Those variables are local to their configuration file.
+If an engine or a pipeline script requires some external resources, Sherlok can fetch them automatically, provided that the bundle or pipeline definition contains a *configuration variable*. Those variables are local to their configuration file.
 
 Configuration variables go in the `config` top-level JSON object as follows:
 
