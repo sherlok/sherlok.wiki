@@ -109,7 +109,7 @@ List of REST available queries
 +                     +-----------+------------------------------------------------------------+
 |                     | DELETE    | ``/clean/resources/<type>``                                |
 +                     +-----------+------------------------------------------------------------+
-|                     | Deletes all resources downloaded by a `configuration variable`__       |
+|                     | Deletes all resources downloaded by any `configuration variable`__     |
 |                     | of kind <type>.                                                        |
 +                     +-----------+------------------------------------------------------------+
 |                     | DELETE    | ``/clean/resources``                                       |
