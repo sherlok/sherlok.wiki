@@ -96,4 +96,126 @@ An engine performs a single text analysis step in a pipeline. Engines can be reu
 * `class`: the Java UIMA class name of this engine
 * `parameters`: provides (or overwrites) the engine parameters. Some parameters are optionals, other are required (these are defined in the UIMA engine).
 
+### External Resources & Configuration Variables
 
+If an engine or a pipeline script requires some external resources, Sherlok can fetch them automatically, provided that the bundle or pipeline definition contains a *configuration variable*. Those variables are local to their configuration file.
+
+Configuration variables go in the `config` top-level JSON object as follows:
+
+    {
+      ...
+      "config": {
+        "aName": {
+          "type": "text", 
+          "value": "a value"
+        },
+        "anotherName": {
+          "type": "git", 
+          "url": "an URL",
+          "ref": "a Git object"
+        },
+        "yetADifferentName": {
+          "type": "http", 
+          "url": "an URL"
+        },
+        ...
+      }
+      ...
+    }
+
+* `name`: the variable name must be unique in the bundle/pipeline definition; only alphanumeric or underscore characters are allowed;
+* `type`: (optional) can be either `text` (default), `git`, `http`;
+* if `type` is `text`, then the `value` key must be present.
+* if `type` is `git`, then the `url` key must be present. `ref` is optional (default value is `master`) and denotes a Git object such as a branch, a tag or a commit SHA;
+* if `type` is `http`, then the `url` key must be present and can refer to either a HTTP or a HTTPS URL.
+* optionally, `"mode": "ruta"` can be present inside `git` and `http` variables to activate the [RUTA mode](https://github.com/sherlok/sherlok/wiki/Architecture-and-Concepts#ruta-mode).
+
+Then the `name` can be used in both engines' parameter values and pipelines' scripts by writing `$name`.
+
+To illustrate concretely how they are defined and use we propose the following two examples. 
+
+#### Bundle Example
+
+Excerpt from [`config/bundles/bluima.preprocessing_0.1.json`](https://github.com/sherlok/sherlok/blob/master/config/bundles/bluima.preprocessing_0.1.json):
+
+    {
+      "name": "bluima.preprocessing",
+      "domain": "bluima",
+      "version": "1.0.1",
+      "dependencies": [
+        {
+          "value": "ch.epfl.bbp.nlp:bluima_opennlp:1.0.1"
+        }
+      ],
+      "config": {
+        "bluima": {
+          "type": "git", 
+          "url": "https://github.com/BlueBrain/bluima_resources.git",
+          "ref": "master"
+        },
+        "chunker" : {
+          "value": "opennlp/chunker"
+        }
+      },
+      "engines": [
+        {
+          "name": "ChunkAnnotator",
+          "description": "OpenNLP Chunker provides chunks to tokens in IOB format (e.g. B-NP, I-VP)",
+          "class": "ch.epfl.bbp.uima.ae.ChunkAnnotator",
+          "parameters": {
+            "posTagSetPreference": [
+              "de.julielab.jules.types.GeniaPOSTag"
+            ],
+            "modelFile": [
+              "$bluima/$chunker/Chunker_Genia.bin.gz"
+            ]
+          }
+        }
+      ]
+    }
+
+Here, when the `ChunkAnnotator` engine is instantiated in a pipeline, Sherlok will clone `BlueBrain/bluima_resources` inside a subdirectory of `config/runtime/git` and replace all the occurrences of `$bluima` by the full path to this subdirectory.
+
+And since `$chunker` simply to a text variable, it will be substituted by `opennlp/chunker`.
+
+#### Pipeline Example
+
+Here we show how configuration variable can be used in pipeline. Notice that the RUTA mode is enabled.
+
+    {
+      "name" : "countries",
+      "version" : "1",
+      "description" : "Example that annotates countries",
+      "domain" : "examples",
+      "config" : {
+        "countries" : {
+          "type" : "http",
+          "url" : "https://gist.githubusercontent.com/mantognini/a63ba8aa0ff1e08c4144/raw/5204299af09b9d5f0c20c54f57ec8de16d326a45/countries.txt",
+          "mode" : "ruta"
+        }
+      },
+      "script" : [
+        "WORDLIST CountriesList = '$countries';",
+        "DECLARE Country;",
+        "Document{-> MARKFAST(Country, CountriesList)};"
+      ]
+    }
+
+#### Ruta Mode
+
+As hinted above, configuration variable can activate the "RUTA mode". What it does is, instead of substituting configuration variables by a full path they are replaced by a relative path to RUTA's `resourcePaths` parameter that Sherlok use. This is mandatory when working with external resources directly in RUTA scripts.
+
+Engines should not require this mode to be enabled.
+
+#### Supporting More Kinds of Configuration Variables
+
+Currently Sherlok only supports `git`, `http` and `text` kinds of configuration variable. Extending the support to other communication protocol is relatively easy.
+
+If you want to add support for `<insert protocol name here>` protocol. The first thing to do is create a class subclassing `org.sherlok.config.ConfigVariable` and implement its `getProcessedValue()` methods. When executed, this function should download (if not in cache) the remote resource and save them on disk under the `config/runtime/<protocol>/` folder. Let's call this new class `ProtocolConfigVariable`.
+
+Then, `org.sherlok.config.ConfigVariableFactory` needs to be updated as follow:
+
+ 1. the `factory()` method should return an instance of `ProtocolConfigVariable` when the `type` of the configuration variable is `<protocol>`;
+ 2. if applicable, the `cleanerFactory()` method should return an object implementing `ConfigVariableCleaner` and its `clean()` method, which remove all the downloaded files via this `<protocol>`.
+
+The rest is automatically handled by the Sherlok.
