@@ -32,7 +32,7 @@ A pipeline describes the steps to perform a text mining analysis (e.g. split wor
 * `description` (optional)
 * `language` (optional, defaults to 'en'): which ISO language this pipeline works for
 * `domain`: useful to group pipelines together. Letters, numbers, dots, slashes and underscore only
-* `script`: a [Ruta](Ruta scripting language) (in this case it just calls 4 [engines](#engines))
+* `script`: a [Ruta script](Ruta scripting language) (in this case it just calls 4 [engines](#engines))
 * `output.include_annotations`: which annotations to include in the output JSON
 
 
@@ -65,17 +65,6 @@ A Bundle helps group together a set of library dependencies.
 * `repositories`: additional maven repositories
 * `dependencies`: a list of all the dependencies of this bundle 
 
-Dependencies have the following formats: 
-
-    { "mvn": "{group_id}:{artifact_id}:{version}"}
-    { "git": "{git_url}:{revision_id}"}
-    { "jar": "{jar_url_or_path}"}
-
-* `mvn` (default) corresponds to a released maven artifact
-* `git` can be any accessible git repository that contains a Maven project ([TODO](https://github.com/sherlok/sherlok/issues/4))
-* `jar` corresponds to a local or remote jar ([TODO](https://github.com/sherlok/sherlok/issues/4))
-
-
 
 ### Engines
 
@@ -98,7 +87,7 @@ An engine performs a single text analysis step in a pipeline. Engines can be reu
 
 ### External Resources & Configuration Variables
 
-If an engine or a pipeline script requires some external resources, Sherlok can fetch them automatically, provided that the bundle or pipeline definition contains a *configuration variable*. Those variables are local to their configuration file.
+If an [Engine](Engines) or a [Pipeline script](Pipelines) requires some external resources, Sherlok can fetch them automatically, provided that the bundle or pipeline definition contains a *configuration variable*. Those variables are local to their configuration file.
 
 Configuration variables go in the `config` top-level JSON object as follows:
 
@@ -125,9 +114,9 @@ Configuration variables go in the `config` top-level JSON object as follows:
 
 * `name`: the variable name must be unique in the bundle/pipeline definition; only alphanumeric or underscore characters are allowed;
 * `type`: (optional) can be either `text` (default), `git`, `http`;
-* if `type` is `text`, then the `value` key must be present.
-* if `type` is `git`, then the `url` key must be present. `ref` is optional (default value is `master`) and denotes a Git object such as a branch, a tag or a commit SHA;
-* if `type` is `http`, then the `url` key must be present and can refer to either a HTTP or a HTTPS URL.
+** if `type` is `text`, then the `value` key must be present.
+** if `type` is `git`, then the `url` key must be present. `ref` is optional (default value is `master`) and denotes a Git object such as a branch, a tag or a commit SHA;
+** if `type` is `http`, then the `url` key must be present and can refer to either a HTTP or a HTTPS URL.
 * optionally, `"mode": "ruta"` can be present inside `git` and `http` variables to activate the [RUTA mode](https://github.com/sherlok/sherlok/wiki/Architecture-and-Concepts#ruta-mode).
 
 Then the `name` can be used in both engines' parameter values and pipelines' scripts by writing `$name`.
