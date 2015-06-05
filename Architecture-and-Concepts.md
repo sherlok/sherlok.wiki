@@ -114,9 +114,9 @@ Configuration variables go in the `config` top-level JSON object as follows:
 
 * `name`: the variable name must be unique in the bundle/pipeline definition; only alphanumeric or underscore characters are allowed;
 * `type`: (optional) can be either `text` (default), `git`, `http`;
-** if `type` is `text`, then the `value` key must be present.
-** if `type` is `git`, then the `url` key must be present. `ref` is optional (default value is `master`) and denotes a Git object such as a branch, a tag or a commit SHA;
-** if `type` is `http`, then the `url` key must be present and can refer to either a HTTP or a HTTPS URL.
+ * if `type` is `text`, then the `value` key must be present.
+ * if `type` is `git`, then the `url` key must be present. `ref` is optional (default value is `master`) and denotes a Git object such as a branch, a tag or a commit SHA;
+ * if `type` is `http`, then the `url` key must be present and can refer to either a HTTP or a HTTPS URL.
 * optionally, `"mode": "ruta"` can be present inside `git` and `http` variables to activate the [RUTA mode](https://github.com/sherlok/sherlok/wiki/Architecture-and-Concepts#ruta-mode).
 
 Then the `name` can be used in both engines' parameter values and pipelines' scripts by writing `$name`.
