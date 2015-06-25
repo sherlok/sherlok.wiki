@@ -1,0 +1,9 @@
+The goal of Sherlok is to allow quick prototyping and rapid iteration cycles when developing new text mining system. A typical iteration looks like this:
+
+1. identify a problem
+1. update the pipeline script or
+1. update the resources
+    1. edit / add new [local](Ruta-scripting-language#local-resources) / [remote](Architecture-and-Concepts#external-resources--configuration-variables) resources
+    1. reload the pipelines (see [REST routes](REST-Queries#list-of-available-rest-queries), DELETE /clean)
+1. write more tests to ensure that the above modifications are working.
+1. go back to 1. and keep iterating until
