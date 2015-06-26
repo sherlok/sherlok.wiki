@@ -107,12 +107,12 @@ List of Available REST Queries
 +                     +-----------+------------------------------------------------------------+
 |                     | Deletes the given resource.                                            |
 +                     +-----------+------------------------------------------------------------+
-|                     | DELETE    | ``/clean/remote_resources/<type>``                                |
+|                     | DELETE    | ``/clean/remote_resources/<type>``                         |
 +                     +-----------+------------------------------------------------------------+
 |                     | Deletes all resources downloaded by any `configuration variable`__     |
 |                     | of kind <type>.                                                        |
 +                     +-----------+------------------------------------------------------------+
-|                     | DELETE    | ``/clean/remote_resources``                                       |
+|                     | DELETE    | ``/clean/remote_resources``                                |
 +                     +-----------+------------------------------------------------------------+
 |                     | Deletes all resources downloaded by any configuration variable.        |
 +---------------------+-----------+------------------------------------------------------------+
