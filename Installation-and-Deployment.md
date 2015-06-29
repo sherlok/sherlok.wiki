@@ -13,6 +13,9 @@ Sherlok [releases](https://github.com/renaud/sherlok/releases) are standalone Ja
 * Download and unzip the latest Sherlok [release](https://github.com/renaud/sherlok/releases)
 * Run `bin/sherlok` (Unix), or `bin/sherlok.bat` (Windows)
 
+## Scaleout
+
+In order to run a Sherlok text mining application at any scale, Sherlok can be deployed in a distributed setup where one Sherlok service acts as the _master_ node and all other deployed Sherlok instances (_slaves_) pull their configurations (pipelines, engines, bundles, resources) from the provided master instance. The workload is distributed on the slaves through a load balancer and slaves can be dynamically added or removed, depending on the workload. 
 
 ## Deployment
 
